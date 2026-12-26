@@ -1,0 +1,45 @@
+name: Build TomPearlCheats
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      # Dziala tez, gdy wrzucisz sam plik zip albo caly folder TomPearlCheats
+      - name: Find project
+        run: |
+          if [ ! -f build.gradle ]; then
+            for z in *.zip; do
+              if [ -f "$z" ]; then unzip -o -q "$z"; fi
+            done
+          fi
+          FILE=$(find . -maxdepth 3 -name build.gradle | head -n 1)
+          if [ -z "$FILE" ]; then echo "Brak build.gradle w repozytorium"; exit 1; fi
+          echo "PROJECT_DIR=$(dirname "$FILE")" >> "$GITHUB_ENV"
+
+      - name: Build mod
+        run: gradle build -p "$PROJECT_DIR"
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TomPearlCheats-1.0.0
+          path: ${{ env.PROJECT_DIR }}/build/libs/TomPearlCheats-*.jar
+          if-no-files-found: error
