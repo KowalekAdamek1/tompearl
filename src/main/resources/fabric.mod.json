@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "tompearlcheats",
+  "version": "${version}",
+  "name": "TomPearlCheats",
+  "description": "TomPearlCheats client GUI and modular client-side feature framework.",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.tompearl.cheats.TomPearlCheats"] },
+  "jars": [ { "file": "META-INF/jars/bowcart-1.1.0.jar" } ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
